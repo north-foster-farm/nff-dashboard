@@ -3,6 +3,37 @@
 Project-specific conventions for this repo. These override default
 behavior; follow them exactly.
 
+## Workflow: read this first
+
+Before anything else, read one file and follow it for the whole
+session: `<root>/dist/<place>/<role>.md`.
+
+- `<root>` is `.workflow` on a GitHub runner and
+  `~/Code/nff/nff-agentic-workflow` on James's Mac.
+- `<place>` is `cloud` on a GitHub runner and `local` on the Mac.
+- `<role>` is the role your dispatch names: `implementer`,
+  `test-author`, `reviewer` or `coordinator`. With no role named, on
+  the Mac James is talking to you directly and you are the `lead`,
+  and on a GitHub runner you are the `implementer`.
+
+Every workflow rule lives there and nowhere else. If the file is
+missing, stop and say so.
+
+## Where this repo differs from the workflow (2026-12-21)
+
+The sections below are this repo's own. Where one differs from a
+default in the workflow file, it wins here:
+
+- **Commit form:** "Commit style" below.
+- **Branches:** work lands by a pull request into `main`, which is
+  production, merged with "Rebase and merge" ("Branch & merge" below).
+- **Limits:** the ratchet in `eslint.config.js` ("Quality gates"
+  below).
+- **Tests:** the workflow's rule holds here. For work with acceptance
+  criteria, a different agent writes the criteria tests first. The
+  TDD loop below is how an implementer writes the tests it adds
+  itself.
+
 ## Test-driven development (core workflow, 2026-07-02)
 
 TDD is how code gets written in this repo. `npm test` runs the unit
